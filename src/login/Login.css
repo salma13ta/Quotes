@@ -1,0 +1,648 @@
+body {
+  font-family: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+  background: linear-gradient(280.28deg, #4D7F71 5.55%, rgba(77, 127, 113, 0.946691) 16.23%, rgba(77, 127, 113, 0.871419) 45.84%, rgba(77, 127, 113, 0.655872) 59.53%, rgba(77, 127, 113, 0.6) 96.02%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* RTL for Arabic */
+body[dir="rtl"] {
+  direction: rtl;
+}
+
+body[dir="rtl"] .login-wrapper {
+  flex-direction: row-reverse;
+}
+
+body[dir="rtl"] .monitor-section {
+  order: 2;
+}
+
+body[dir="rtl"] .login-card {
+  order: 1;
+}
+
+body[dir="rtl"] .welcome-message {
+  text-align: right;
+}
+
+body[dir="rtl"] .form-group {
+  text-align: right;
+}
+
+body[dir="rtl"] .form-options {
+  flex-direction: row;
+  text-align: left;
+}
+
+body[dir="rtl"] .form-footer {
+  text-align: right;
+}
+
+body[dir="rtl"] .phone-input .flag {
+  border-right: 1px solid #e9ecef;
+  border-left: none;
+}
+
+body[dir="rtl"] .phone-input input {
+  text-align: right;
+}
+
+body[dir="rtl"] .otp-boxes {
+  flex-direction: row;
+}
+
+/* LTR for English */
+body[dir="ltr"] {
+  direction: ltr;
+}
+
+body[dir="ltr"] .login-wrapper {
+  flex-direction: row;
+}
+
+body[dir="ltr"] .monitor-section {
+  order: 1;
+}
+
+body[dir="ltr"] .login-card {
+  order: 2;
+}
+
+body[dir="ltr"] .welcome-message {
+  text-align: left;
+}
+
+body[dir="ltr"] .form-group {
+  text-align: left;
+}
+
+body[dir="ltr"] .form-options {
+  flex-direction: row;
+  text-align: left;
+}
+
+body[dir="ltr"] .form-footer {
+  text-align: left;
+}
+
+body[dir="ltr"] .phone-input .flag {
+  border-left: 1px solid #e9ecef;
+  border-right: none;
+}
+
+body[dir="ltr"] .phone-input input {
+  text-align: left;
+}
+
+body[dir="ltr"] .otp-boxes {
+  flex-direction: row;
+}
+
+/* Login Container */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 80px;
+  position: relative;
+}
+
+.login-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  max-width: 1200px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Monitor Section - Updated to match the golden frame design */
+.signin-btn {
+  background: #4D7F71;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.signin-btn:hover {
+  background: #3d6b5f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Monitor stand */
+.monitor::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: #D4AF37;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+.signin-btn {
+  background: #4D7F71;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.signin-btn:hover {
+  background: #3d6b5f;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Monitor stand */
+.monitor::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 20px;
+  background: #D4AF37;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Login Card - Updated design */
+.login-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  max-width: 671px;
+  position: relative;
+  overflow: hidden;
+  height: auto;
+
+}
+
+.logo {
+  width: 197px;
+  height: 162px;
+  margin-bottom: 15px;
+}
+
+.card-header h2 {
+  color: #4D7F71;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* Welcome Message inside the card */
+.welcome-message {
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.welcome-message p {
+  color: #4D7F71;
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  line-height: 1.6;
+}
+
+.welcome-message .language-switcher {
+  position: static;
+  color: #D4AF37;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.welcome-message .language-switcher:hover {
+  color: #B99C16;
+  transform: scale(1.05);
+}
+
+/* Form Styles */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #4D7F71;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4D7F71;
+  box-shadow: 0 0 0 3px rgba(77, 127, 113, 0.1);
+}
+
+.phone-input {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.phone-input .flag {
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-right: 1px solid #e9ecef;
+  font-size: 16px;
+  color: #4D7F71;
+  font-weight: 600;
+}
+
+.phone-input input {
+  border: none;
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.phone-input:focus-within {
+  border-color: #4D7F71;
+  box-shadow: 0 0 0 3px rgba(77, 127, 113, 0.1);
+}
+
+/* OTP Styles */
+.otp-message {
+  text-align: center;
+  padding: 15px;
+  background: rgba(77, 127, 113, 0.1);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.otp-message p {
+  color: #4D7F71;
+  font-weight: 500;
+  margin: 0;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.otp-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.otp-boxes {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.otp-box {
+  width: 45px;
+  height: 45px;
+  text-align: center;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.otp-box:focus {
+  outline: none;
+  border-color: #B99C16;
+  box-shadow: 0 0 0 3px rgba(185, 156, 22, 0.12);
+}
+
+.otp-box:hover {
+  border-color: #B99C16;
+}
+
+.otp-timer {
+  color: #999;
+  margin-inline-start: 10px;
+}
+
+/* Form Options */
+body[dir="ltr"] .card-header {
+  flex-direction: row;
+  text-align: left;
+}
+body[dir="ltr"] .card-header {
+  flex-direction: row;
+  text-align: right;
+} 
+body[dir="rtl"] .form-options {
+  flex-direction: row;
+  text-align: left;
+}
+body[dir="ltr"] .form-options {
+  flex-direction: row;
+  text-align: right;
+} 
+
+.forgot-link, .resend-link {
+  color: #B99C16;
+  text-decoration: none;
+  border: none;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.3s ease;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+
+/* react-phone-input-2 overrides */
+.react-phone-wrapper {
+  /* margin-bottom: 101px; */
+}
+.react-tel-input .form-control {
+  width: 100% !important;
+  height: 46px !important;
+  border: 2px solid #e9ecef !important;
+  border-radius: 8px !important;
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+}
+.react-tel-input .flag-dropdown {
+  border: none !important;
+  background: #f8f9fa !important;
+  border-right: 1px solid #e9ecef !important;
+}
+body[dir="ltr"] .react-tel-input .flag-dropdown {
+  border-right: 1px solid #e9ecef !important;
+}
+body[dir="rtl"] .react-tel-input .flag-dropdown {
+  right: 0;
+}
+body[dir="rtl"] .react-tel-input .form-control {
+  padding-right: 58px !important;
+  padding-left: 12px !important;
+  text-align: right;
+}
+body[dir="ltr"] .react-tel-input .form-control {
+  padding-left: 58px !important;
+  text-align: left;
+}
+
+/* Emphasize focus for visibility */
+.react-tel-input .form-control:focus {
+  border-color: #4D7F71 !important;
+  box-shadow: 0 0 0 3px rgba(77, 127, 113, 0.1) !important;
+  outline: none !important;
+}
+
+.input-error {
+  color: #d9534f;
+  margin-top: 6px;
+  display: inline-block;
+}
+
+/* Selected flag sizing and padding */
+.react-tel-input .selected-flag {
+  outline: none;
+  position: relative;
+  width: 48px;
+  height: 100%;
+}
+body[dir="ltr"] .react-tel-input .selected-flag {
+  padding: 0 12px 0 8px;
+}
+body[dir="rtl"] .react-tel-input .selected-flag {
+  padding: 0 8px 0 12px;
+}
+
+/* Adjust flag icon size for consistency */
+.react-tel-input .selected-flag .flag {
+  transform: none !important;
+}
+
+/* Arrow styling and side per direction */
+.react-tel-input .selected-flag .arrow {
+  border-top: 4px solid #4D7F71 !important;
+  border-left-color: transparent !important;
+  border-right-color: transparent !important;
+}
+body[dir="ltr"] .react-tel-input .selected-flag .arrow {
+  right: 8px;
+  left: auto;
+}
+body[dir="rtl"] .react-tel-input .selected-flag .arrow {
+  left: 8px;
+  right: auto;
+}
+
+/* Country list dropdown placement and z-index */
+.react-tel-input .country-list {
+  z-index: 10000 !important;
+  max-height: 240px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+body[dir="ltr"] .react-tel-input .country-list {
+  left: 0;
+  right: auto;
+  text-align: left;
+}
+body[dir="rtl"] .react-tel-input .country-list {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+
+.forgot-link:hover, .resend-link:hover {
+  text-decoration: underline;
+}
+
+
+/* Submit Button */
+.submit-btn {
+  background: #B99C16;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(77, 127, 113, 0.3);
+  font-family: 'IBM Plex Sans Arabic', sans-serif;
+  margin-top: 10px;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(77, 127, 113, 0.4);
+  /* background: linear-gradient(135deg, #3d6b5f 0%, #2d5a4f 100%); */
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .monitor-section{
+    display: none;
+  }
+  .login-wrapper {
+    width: 74%;
+  }
+  .login-card{
+    order: 1;
+  }
+
+}
+@media (max-width: 768px) {
+  .login-container {
+    padding: 20px 50px;
+  }
+  .login-wrapper {
+    width: 100%;
+  }
+  .monitor {
+    width: 250px;
+    height: 160px;
+  }
+  
+  .login-card {
+    padding: 30px 20px;
+    max-width: 100%;
+  }
+  
+  .card-header h2 {
+    font-size: 20px;
+  }  
+  .welcome-message {
+    padding: 15px;
+  }
+  
+  .welcome-message p {
+    font-size: 14px;
+  }
+  
+  .otp-boxes {
+    gap: 8px;
+  }
+  
+  .otp-box {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo{
+    width: 120px;
+    height: 120px;
+  }
+  .login-container {
+    padding: 10px;
+  }
+  
+  .monitor {
+    width: 200px;
+    height: 130px;
+  }
+  
+  .login-card {
+    padding: 20px 15px;
+  }
+  
+  .card-header h2 {
+    font-size: 18px;
+  }
+  
+  .form-group input {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  .submit-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Animation for form transitions */
+.login-form {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Monitor animation */
+.monitor {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: perspective(1000px) rotateX(15deg) rotateY(-15deg) translateY(0);
+  }
+  50% {
+    transform: perspective(1000px) rotateX(15deg) rotateY(-15deg) translateY(-10px);
+  }
+}
